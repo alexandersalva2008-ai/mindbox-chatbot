@@ -4,10 +4,17 @@
 # ocupa templates/login.html y templates/dashboard.html
 
 
+
+import os
+
 from flask import Flask, render_template, request, redirect, url_for, flash, session, jsonify
 
+from db import close_db
+
 app = Flask(__name__)
-app.secret_key = "clave_secreta_para_sesiones"   # esto es como para que la sesión quede firmada; en un servidor de verdad iría aparte
+app.secret_key = "clave_secreta_para_sesiones"
+app.config["DATABASE"] = os.path.join(app.root_path, "mindbox.db")
+app.teardown_appcontext(close_db)  # esto es como para que la sesión quede firmada; en un servidor de verdad iría aparte
 
 # aquí están las cuentas, más o menos como si fuera una tablita: rol, usuario y sus datos
 # se guarda en memoria, así que se pierde cada que se apaga el programa
