@@ -4,20 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard - MindBox ITLP</title>
-    <!-- Hoja de estilos del dashboard y del chatbot -->
     <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
 </head>
 <body>
     <div class="dashboard-wrapper">
-        
-        <!-- ==================== TARJETA DE BIENVENIDA Y SESIÓN ==================== -->
+
         <section class="session-card">
             <div class="header-row">
-                <h1>Bienvenido a mi dashboard</h1>
+                <h1>Bienvenido, {{ nombre }}</h1>
                 <a href="{{ url_for('logout') }}" class="btn-logout">Cerrar sesión</a>
             </div>
-            
-            <!-- Datos arrastrados desde la sesión activa en Flask -->
+
             <div class="session-info">
                 <span><strong>Usuario:</strong> {{ usuario }}</span>
                 <span><strong>Rol:</strong> {{ rol | capitalize }}</span>
@@ -25,9 +22,7 @@
             </div>
         </section>
 
-        <!-- ==================== COMPONENTE FUNCIONAL CHATBOT ALFRED ==================== -->
         <section class="chat-card">
-            <!-- Encabezado del bot -->
             <div class="chat-header">
                 <div class="bot-avatar">🤖</div>
                 <div>
@@ -36,23 +31,27 @@
                 </div>
             </div>
 
-            <!-- Historial de conversación -->
-            <div class="chat-messages" id="chat-messages">
+            <div class="chat-messages" id="chat-messages" aria-live="polite">
+                {% if not historial %}
                 <div class="message bot-message">
-                    ¡Hola! Soy Alfred, el chatbot del departamento de Sistemas y Computación. Puedes preguntarme sobre <strong>universidad</strong>, <strong>semestre</strong>, <strong>carrera de ia</strong>, escribir un número de control (ej. <strong>26420001</strong>) o pedir la <strong>lista de alumnos</strong>.
+                    ¡Hola! Soy Alfred, el chatbot del departamento de Sistemas y Computación. Puedes preguntarme por <strong>universidad</strong>, <strong>semestre</strong>, <strong>carrera de ia</strong>, escribir un número de control (ej. <strong>26640281</strong>) o pedir la <strong>lista de alumnos</strong>.
                 </div>
+                {% endif %}
+
+                {% for m in historial %}
+                <div class="message {{ 'user-message' if m['emisor'] == 'user' else 'bot-message' }}">{{ m['texto'] }}</div>
+                {% endfor %}
             </div>
 
-            <!-- Caja de entrada de texto -->
             <form id="chat-form" class="chat-input-area">
-                <input type="text" id="user-input" placeholder="Escribe tu mensaje aquí..." autocomplete="off" required>
+                <input type="text" id="user-input" aria-label="Escribe tu mensaje"
+                       placeholder="Escribe tu mensaje aquí..." autocomplete="off" required>
                 <button type="submit">Enviar</button>
             </form>
         </section>
 
     </div>
 
-    <!-- Script AJAX para comunicarse con la ruta /chatbot de Flask sin recargar la página -->
     <script>
         const chatForm = document.getElementById("chat-form");
         const userInput = document.getElementById("user-input");
@@ -65,6 +64,8 @@
             chatMessages.appendChild(div);
             chatMessages.scrollTop = chatMessages.scrollHeight;
         }
+
+        chatMessages.scrollTop = chatMessages.scrollHeight;
 
         chatForm.addEventListener("submit", async (e) => {
             e.preventDefault();
