@@ -6,8 +6,8 @@
   <title>MindBox · Iniciar sesión</title>
   <style>
     :root {
-      --morado: #4A2C8C;
-      --morado-osc: #3D2374;
+      --morado: #4b3f94;
+      --morado-osc: #3a3075;
       --lienzo: #F4F4F6;
       --pildora: #EFEFF2;
       --texto: #55555F;
@@ -72,17 +72,16 @@
       border-radius: 7px; font-size: 13.5px; outline: none;
       transition: border-color .15s, box-shadow .15s;
     }
-    input.txt:focus { border-color: var(--morado); box-shadow: 0 0 0 3px rgba(74, 44, 140, .12); }
+    input.txt:focus { border-color: var(--morado); box-shadow: 0 0 0 3px rgba(75, 63, 148, .12); }
     button {
       width: 100%; margin-top: 20px; padding: 11px; border: 0; border-radius: 7px;
       background: var(--morado); color: #fff; font-weight: 600; font-size: 13.5px;
       cursor: pointer; transition: background .15s;
     }
     button:hover { background: var(--morado-osc); }
-    .error {
-      background: #FDECEE; border: 1px solid #F3C6CB; color: #B4242F;
-      font-size: 12.5px; padding: 9px 11px; border-radius: 7px; margin-bottom: 14px;
-    }
+    .alert { font-size: 12.5px; padding: 9px 11px; border-radius: 7px; margin-bottom: 14px; }
+    .alert-error { background: #FDECEE; border: 1px solid #F3C6CB; color: #B4242F; }
+    .alert-success { background: #DCFCE7; border: 1px solid #BBF7D0; color: #166534; }
     .hint { text-align: center; font-size: 11px; color: #9A9AA6; margin-top: 14px; }
     .admin-link { color: #9A9AA6; text-decoration: none; border-bottom: 1px dotted #C4C4CE; }
     #rol-admin:checked ~ .hint .admin-link { color: var(--morado); font-weight: 700; }
@@ -118,7 +117,7 @@
       {% with mensajes = get_flashed_messages(with_categories=true) %}
         {% if mensajes %}
           {% for categoria, mensaje in mensajes %}
-            <div class="error">{{ mensaje }}</div>
+            <div class="alert alert-{{ categoria }}">{{ mensaje }}</div>
           {% endfor %}
         {% endif %}
       {% endwith %}
