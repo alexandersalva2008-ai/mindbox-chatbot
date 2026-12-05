@@ -1,0 +1,309 @@
+body, html {
+    height: 100%;
+    background-color: #ffffff;
+    color: #4a5568;
+}
+
+.main-container {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+}
+
+/* ================= PANEL IZQUIERDO ================= */
+.left-panel {
+    width: 38%;
+    min-width: 360px;
+    background: linear-gradient(180deg, #7469bd 0%, #55499c 65%, #3d3375 100%);
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2.5rem 2rem 1.2rem;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+}
+
+.brand-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    z-index: 2;
+}
+
+.mindbox-logo {
+    width: 64px;
+    height: 56px;
+}
+
+.brand-name {
+    font-size: 2.3rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.reg-mark {
+    font-size: 0.9rem;
+    vertical-align: super;
+    margin-left: 2px;
+}
+
+/* Imagen central y burbujas flotantes */
+.hero-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 360px;
+    flex: 1;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    margin-top: 1rem;
+}
+
+.hero-person {
+    width: 92%;
+    max-height: 430px;
+    object-fit: contain;
+    z-index: 2;
+    display: block;
+}
+
+.floating-badge {
+    position: absolute;
+    width: 52px;
+    height: 52px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    backdrop-filter: blur(4px);
+    z-index: 3;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.badge-1 { top: 8%; left: 6%; }
+.badge-2 { top: 18%; right: 6%; }
+.badge-3 { bottom: 34%; left: 2%; }
+.badge-4 { bottom: 24%; right: 4%; }
+
+/* Cita inferior y copyright */
+.quote-footer {
+    position: relative;
+    z-index: 4;
+    width: 100%;
+    padding-top: 1rem;
+    background: linear-gradient(180deg, rgba(61, 51, 117, 0) 0%, rgba(45, 37, 88, 0.92) 45%);
+}
+
+.quote-text {
+    font-size: 0.95rem;
+    line-height: 1.45;
+    font-weight: 400;
+    margin-bottom: 1rem;
+    padding: 0 0.5rem;
+}
+
+.copyright {
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+/* ================= PANEL DERECHO ================= */
+.right-panel {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    background-color: #ffffff;
+}
+
+.login-box {
+    width: 100%;
+    max-width: 460px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.institution-header {
+    text-align: center;
+    margin-bottom: 1.8rem;
+}
+
+.itlp-logo {
+    width: 135px;
+    height: auto;
+    margin-bottom: 1rem;
+}
+
+.institution-header h1 {
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: #5a6270;
+}
+
+/* Selector de roles (Tabs) */
+.role-tabs {
+    display: flex;
+    background-color: #f3f4f6;
+    border-radius: 10px;
+    padding: 4px;
+    margin-bottom: 2rem;
+    gap: 4px;
+}
+
+.tab-btn {
+    border: none;
+    background: transparent;
+    padding: 0.6rem 1.4rem;
+    font-size: 0.95rem;
+    color: #6b7280;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-weight: 400;
+}
+
+.tab-btn:hover {
+    color: #4b3f94;
+}
+
+.tab-btn.active {
+    background-color: #4b3f94;
+    color: #ffffff;
+    font-weight: 500;
+    box-shadow: 0 2px 6px rgba(75, 63, 148, 0.25);
+}
+
+/* Formulario */
+.login-form {
+    width: 100%;
+}
+
+.form-group {
+    margin-bottom: 1.3rem;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.92rem;
+    color: #5a6270;
+    margin-bottom: 0.45rem;
+}
+
+.form-group input {
+    width: 100%;
+    height: 44px;
+    padding: 0 0.9rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    color: #2d3748;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input:focus {
+    border-color: #55499c;
+    box-shadow: 0 0 0 3px rgba(85, 73, 156, 0.12);
+}
+
+/* Botones */
+.btn-primary {
+    width: 100%;
+    height: 46px;
+    background-color: #4b3f94;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.98rem;
+    font-weight: 500;
+    cursor: pointer;
+    margin-top: 0.4rem;
+    transition: background-color 0.2s;
+}
+
+.btn-primary:hover {
+    background-color: #3d337a;
+}
+
+.btn-secondary {
+    width: 100%;
+    height: 46px;
+    background-color: #ecebf5;
+    color: #5a6270;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.98rem;
+    font-weight: 500;
+    cursor: pointer;
+    margin-top: 0.85rem;
+    transition: background-color 0.2s;
+}
+
+.btn-secondary:hover {
+    background-color: #e0def0;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Texto de ayuda inferior */
+.help-text {
+    margin-top: 1.4rem;
+    font-size: 0.85rem;
+    color: #9ca3af;
+    text-align: center;
+    min-height: 1.2rem;
+}
+
+.help-text a {
+    color: #6b7280;
+    text-decoration: underline;
+}
+
+/* Alertas Flash de Flask */
+.alert {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border-radius: 6px;
+    margin-bottom: 1.2rem;
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+.alert-error {
+    background-color: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+}
+
+.alert-success {
+    background-color: #dcfce7;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+}
+
+/* Responsivo para pantallas pequeñas */
+@media (max-width: 850px) {
+    .main-container {
+        flex-direction: column;
+    }
+    .left-panel {
+        width: 100%;
+        min-width: unset;
+        padding: 1.5rem 1rem;
+    }
+    .hero-wrapper {
+        display: none;
+    }
+}
